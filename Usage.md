@@ -1,5 +1,3 @@
-## Usage
-
 ```html
 <mapboxgl></mapboxgl>
 ```
