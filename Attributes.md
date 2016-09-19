@@ -1,5 +1,3 @@
-## Attributes
-
 #### Width (`Number` or `String`)
 
 ```html
