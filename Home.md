@@ -57,17 +57,47 @@ Options: `en`, `es`, `fr`, `de`, `ru`, `zh`
 <mapboxgl language="es"></mapboxgl>
 ```
 
-#### isInteractive (`Boolean`)
-Enable or disable map interactions
-
-```html
-<mapboxgl is-interactive="false"></mapboxgl>
-```
-
 #### accessToken (`String`) Optional
 ```html
 <mapboxgl access-token="<YOUR_MAPBOXGL_TOKEN>"></mapboxgl>
 ```
+
+#### persistentGeojson (`Boolean`) Optional
+```html
+<mapboxgl persistent-geojson="true"></mapboxgl>
+```
+
+#### persistentImage (`Boolean`) Optional
+```html
+<mapboxgl persistent-image="true"></mapboxgl>
+```
+
+#### hash (`Boolean`) Optional
+```html
+<mapboxgl hash="true"></mapboxgl>
+```
+
+#### bearingSnap (`Number`) Optional
+```html
+<mapboxgl bearing-snap="6"></mapboxgl>
+```
+
+#### failIfMajorPerformanceCaveat (`Boolean`) Optional
+```html
+<mapboxgl fail-if-major-performance-caveat="true"></mapboxgl>
+```
+
+#### preserveDrawingBuffer (`Boolean`) Optional
+```html
+<mapboxgl preserve-drawing-buffer="true"></mapboxgl>
+```
+
+#### trackResize (`Boolean`) Optional
+```html
+<mapboxgl track-resize="true"></mapboxgl>
+```
+
+## Directives
 
 #### glBearing (`Number`)
 ```html
@@ -204,11 +234,98 @@ var glHandlers = {
 <mapboxgl gl-handlers="glHandlers"></mapboxgl>
 ```
 
+#### glImage (`Object` or `Array<Object>`)
+```javascript
+var glImage = {
+   url: String,
+   coordinates: Array<LngLatLike>,
+   layer: {
+      layout: Layout, // Optional --> https://www.mapbox.com/mapbox-gl-style-spec/#types-layout
+      paint: Paint, // Optional --> https://www.mapbox.com/mapbox-gl-style-spec/#types-paint
+   }
+};
+```
 
+```html
+<mapboxgl gl-image="glImage"></mapboxgl>
+```
+
+#### glInteractive (`Boolean`)
+```html
+<mapboxgl gl-interactive="false"></mapboxgl>
+```
+
+#### glMarkers (`Object` or `Array<Object>`)
+```javascript
+var glMarkers = {
+   coordinates: LngLatLike,
+   element: DOMElement,
+   options: {}, // Optional --> https://www.mapbox.com/mapbox-gl-js/api/#Marker
+   popup: {
+      enabled: true | false,
+      options: {}, // Popup options --> https://www.mapbox.com/mapbox-gl-js/api/#Popup
+      message: String
+   }
+};
+```
+
+```html
+<mapboxgl gl-markers="glMarkers"></mapboxgl>
+```
+
+#### glMaxBounds (`LngLatBoundsLike`)
+```html
+<mapboxgl gl-max-bounds="[[-73.9876, 40.7661], [-73.9397, 40.8002]]"></mapboxgl>
+```
+
+#### glMaxZoom (`Number`)
+```html
+<mapboxgl gl-max-zoom="17"></mapboxgl>
+```
+
+#### glMinZoom (`Number`)
+```html
+<mapboxgl gl-min-zoom="2"></mapboxgl>
+```
+
+#### glPitch (`Number`)
+```html
+<mapboxgl gl-pitch="47"></mapboxgl>
+```
+
+#### glPopups (`Object` or `Array<Object>`)
+```javascript
+var glPopups = {
+   coordinates: LngLatLike,
+   html: String,
+   options: {}, // Optional --> https://www.mapbox.com/mapbox-gl-js/api/#Popup
+};
+```
+
+```html
+<mapboxgl gl-popups="glPopups"></mapboxgl>
+```
 
 #### glStyle (`String`)
 ```html
 <mapboxgl gl-style="'mapbox://styles/mapbox/streets-v9'"></mapboxgl>
 ```
 
-#### gl
+#### glZoom (`Number`)
+```html
+<mapboxgl gl-zoom="12"></mapboxgl>
+```
+
+## Events
+
+#### Map Events
+`mapboxglMap:webglcontextlost`, `mapboxglMap:webglcontextrestored`, `mapboxglMap:error`, `mapboxglMap:render`, `mapboxglMap:mouseout`, `mapboxglMap:mousedown`, `mapboxglMap:mouseup`, `mapboxglMap:mousemove`, `mapboxglMap:touchstart`, `mapboxglMap:touchend`, `mapboxglMap:touchmove`, `mapboxglMap:touchcancel`, `mapboxglMap:click`, `mapboxglMap:dblclick`, `mapboxglMap:contextmenu`, `mapboxglMap:load`, `mapboxglMap:movestart`, `mapboxglMap:moveend`, `mapboxglMap:move`, `mapboxglMap:zoomend`, `mapboxglMap:zoomstart`, `mapboxglMap:zoom`, `mapboxglMap:boxzoomend`, `mapboxglMap:boxzoomcancel`, `mapboxglMap:boxzoomstart`, `mapboxglMap:rotatestart`, `mapboxglMap:rotateend`, `mapboxglMap:rotate`, `mapboxglMap:dragstart`, `mapboxglMap:drag`, `mapboxglMap:dragend`, `mapboxglMap:pitch`
+
+#### Geolocate Control Events
+`mapboxglGeolocate:clear`, `mapboxglGeolocate:loading`, `mapboxglGeolocate:results`, `mapboxglGeolocate:result`, `mapboxglGeolocate:error`
+
+#### Directions Control Events
+`mapboxglDirections:clear`, `mapboxglDirections:loading`, `mapboxglDirections:profile`, `mapboxglDirections:origin`, `mapboxglDirections:destination`, `mapboxglDirections:route`, `mapboxglDirections:error`
+
+#### Draw Control Events
+`mapboxglDraw:draw.create`, `mapboxglDraw:draw.delete`, `mapboxglDraw:draw.update`, `mapboxglDraw:draw.selectionchange`, `mapboxglDraw:draw.modechange`, `mapboxglDraw:draw.render`
