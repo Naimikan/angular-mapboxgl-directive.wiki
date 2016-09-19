@@ -1,5 +1,3 @@
-## Get Started
-
 Include files in your `index.html`:
 ```html
 <script src="angular-mapboxgl-directive.min.js"></script>
