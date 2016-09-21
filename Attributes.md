@@ -60,3 +60,18 @@ Options: `en`, `es`, `fr`, `de`, `ru`, `zh`
 ```html
 <mapboxgl track-resize="true"></mapboxgl>
 ```
+
+#### showCollisionBoxes (`Boolean`) Optional
+```html
+<mapboxgl show-collision-boxes="true"></mapboxgl>
+```
+
+#### showTileBoundaries (`Boolean`) Optional
+```html
+<mapboxgl show-tile-boundaries="true"></mapboxgl>
+```
+
+#### repaint (`Boolean`) Optional
+```html
+<mapboxgl repaint="true"></mapboxgl>
+```
