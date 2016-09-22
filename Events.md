@@ -9,3 +9,6 @@
 
 #### Draw Control Events
 `mapboxglDraw:draw.create`, `mapboxglDraw:draw.delete`, `mapboxglDraw:draw.update`, `mapboxglDraw:draw.selectionchange`, `mapboxglDraw:draw.modechange`, `mapboxglDraw:draw.render`
+
+#### Custom Control Events
+`mapboxgl:<CUSTOM_CONTROL_NAME>:<CUSTOM_CONTROL_EVENT_NAME>`
