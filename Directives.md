@@ -57,7 +57,8 @@ glControls.custom = [
    {
       constructor: CustomControl,
       name: 'CustomControl1',
-      options: {} // Custom control options
+      options: {}, // Custom control options
+      events: ['event1', 'event2', 'event3'] // Custom control events
    }
 ];
 ```
