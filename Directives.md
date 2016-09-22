@@ -8,6 +8,8 @@
 <mapboxgl gl-center="[-2, 41]"></mapboxgl>
 
 <mapboxgl gl-style="{ lat: 41, lng: -2 }"></mapboxgl>
+
+<mapboxgl gl-style="{ autodiscover: true }"></mapboxgl>
 ```
 
 #### glClasses (`Array<String>`)
