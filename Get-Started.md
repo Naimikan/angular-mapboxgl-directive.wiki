@@ -1,5 +1,7 @@
 Include files in your `index.html`:
 ```html
+<link href="angular-mapboxgl-directive.css" rel="stylesheet" />
+
 <script src="angular-mapboxgl-directive.min.js"></script>
 ```
 
