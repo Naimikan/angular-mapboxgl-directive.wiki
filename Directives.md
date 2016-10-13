@@ -111,12 +111,25 @@ var glGeojson = {
    popup: {
       enabled: true | false,
       options: {}, // Popup options --> https://www.mapbox.com/mapbox-gl-js/api/#Popup
-      message: String
+      message: String,
+      getScope: Function // Default $rootScope
    }
 };
 ```
 
 ```html
+var glGeojson = {
+...
+   popup: {
+      enabled: true,
+      message: '<popup-directive></popup-directive>',
+      getScope: function () {
+         return $scope;
+      }
+   }
+...
+};
+
 <mapboxgl gl-geojson="glGeojson"></mapboxgl>
 ```
 
@@ -167,7 +180,8 @@ var glMarkers = {
    popup: {
       enabled: true | false,
       options: {}, // Popup options --> https://www.mapbox.com/mapbox-gl-js/api/#Popup
-      message: String
+      message: String,
+      getScope: Function // Default $rootScope
    }
 };
 ```
@@ -202,6 +216,7 @@ var glPopups = {
    coordinates: LngLatLike,
    html: String,
    options: {}, // Optional --> https://www.mapbox.com/mapbox-gl-js/api/#Popup
+   getScope: Function // Default $rootScope
 };
 ```
 
