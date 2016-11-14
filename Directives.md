@@ -82,38 +82,43 @@ var glFilter = {
 <mapboxgl gl-filter="glFilter"></mapboxgl>
 ```
 
-#### glGeojson (`Object` or `Array<Object>`)
+#### glGeojson (`Object`)
 ```javascript
 var glGeojson = {
-   type: 'line' | 'polygon' | 'circle',
-   source: {
-      data: '<URL TO DATA>' // optional
-   },
-   coordinates: LngLatLike,
-   properties: {}, // Optional
-   maxzoom: Number, // Optional
-   buffer: Number, // Optional
-   tolerance: Number, // Optional
-   cluster: Boolean, // Optional
-   clusterRadius: Number, // Optional
-   clusterMaxZoom: Number, // Optional
-   layer: {
-      before: String, // Optional --> The ID of an existing layer to insert the new layer before. If this argument is omitted, the layer will be appended to the end of the layers array.
-      ref: String, // Optional
-      'source-layer': String, // Optional
-      minzoom: Number, // Optional
-      maxzoom: Number, // Optional
-      interactive: Boolean, // Optional
-      filter: Filter, // Optional --> https://www.mapbox.com/mapbox-gl-style-spec/#types-filter
-      layout: Layout, // Optional --> https://www.mapbox.com/mapbox-gl-style-spec/#types-layout
-      paint: Paint // Optional --> https://www.mapbox.com/mapbox-gl-style-spec/#types-paint
-   },
-   popup: {
-      enabled: true | false,
-      options: {}, // Popup options --> https://www.mapbox.com/mapbox-gl-js/api/#Popup
-      message: String,
-      getScope: Function // Default $rootScope
-   }
+   sources: [
+      {
+         id: String,
+         data: URL String | GeoJSON,
+         maxzoom: Number,
+         buffer: Number,
+         tolerance: Number,
+         cluster: boolean,
+         clusterRadius: Number,
+         clusterMaxZoom: Number
+      }
+   ],
+   layers: [
+      {
+         id: String,
+         type: 'fill' | 'line' | 'symbol' | 'circle' | 'fill-extrusion' | 'raster' | 'background',
+         metadata: Object,
+         ref: String,
+         source: String,
+         source-layer: String,
+         minzoom: Number,
+         maxzoom: Number,
+         filter: FilterObject,
+         layout: LayoutObject,
+         paint: PaintObject,
+         paint.*: PaintObject,
+         before: String,
+         popup: {
+            enabled: true | false,
+            options: PopupOptionsObject,
+            message: String
+         }
+      }
+   ]
 };
 ```
 
@@ -169,6 +174,20 @@ var glImage = {
 #### glInteractive (`Boolean`)
 ```html
 <mapboxgl gl-interactive="false"></mapboxgl>
+```
+
+#### glLights (`Object`)
+```javascript
+var glLights = {
+   anchor: 'map' | 'viewport',
+   position: Array<Number>,
+   color: Color, // Color -> https://www.mapbox.com/mapbox-gl-style-spec/#types-color
+   intensity: Number
+};
+```
+
+```html
+<mapboxgl gl-lights="glLights"></mapboxgl>
 ```
 
 #### glMarkers (`Object` or `Array<Object>`)
