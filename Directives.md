@@ -124,14 +124,19 @@ var glGeojson = {
 
 ```html
 var glGeojson = {
-...
-   popup: {
-      enabled: true,
-      message: '<popup-directive></popup-directive>',
-      getScope: function () {
-         return $scope;
+   layers: [
+      {
+         // ...
+         popup: {
+            enabled: true,
+            message: '<popup-directive></popup-directive>',
+            getScope: function () {
+               return $scope;
+            }
+         }
+         // ...
       }
-   }
+   ]
 ...
 };
 
