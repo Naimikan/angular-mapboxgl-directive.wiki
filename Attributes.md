@@ -1,3 +1,5 @@
+## mapboxgl
+
 #### Width (`Number` or `String`)
 
 ```html
@@ -74,4 +76,19 @@ Options: `en`, `es`, `fr`, `de`, `ru`, `zh`
 #### repaint (`Boolean`) Optional
 ```html
 <mapboxgl repaint="true"></mapboxgl>
+```
+
+## mapboxglCompare
+
+#### compareSettings (`Object`) Optional
+```javascript
+var compareSettings = {
+   mousemove: true | false
+};
+```
+
+```html
+<div mapboxgl-compare compare-settings="compareSettings">
+   // ...
+</div>
 ```
