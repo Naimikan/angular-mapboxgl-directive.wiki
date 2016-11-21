@@ -1,3 +1,5 @@
+## mapboxgl
+
 #### glBearing (`Number`)
 ```html
 <mapboxgl gl-bearing="20"></mapboxgl>
