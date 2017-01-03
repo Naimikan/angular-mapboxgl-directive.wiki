@@ -84,12 +84,13 @@ var glFilter = {
 <mapboxgl gl-filter="glFilter"></mapboxgl>
 ```
 
-#### glGeojson (`Object`)
+#### glGeojson (`Object`) DEPRECATED
 ```javascript
 var glGeojson = {
    sources: [
       {
          id: String,
+         type: 'vector' | 'raster' | 'geojson' | 'image' | 'video',
          data: URL String | GeoJSON,
          maxzoom: Number,
          buffer: Number,
@@ -183,6 +184,37 @@ var glImage = {
 <mapboxgl gl-interactive="false"></mapboxgl>
 ```
 
+#### glLayers (`Object` or `Array<Object>`)
+```javascript
+var glLayers = {
+   id: String,
+   type: 'fill' | 'line' | 'symbol' | 'circle' | 'fill-extrusion' | 'raster' | 'background',
+   metadata: Object,
+   ref: String,
+   source: String,
+   source-layer: String,
+   minzoom: Number,
+   maxzoom: Number,
+   filter: FilterObject,
+   layout: LayoutObject,
+   paint: PaintObject,
+   paint.*: PaintObject,
+   before: String,
+   popup: {
+      enabled: true | false,
+      options: PopupOptionsObject,
+      message: String,
+      getScope: function () {
+         return $scope;
+      }
+   }
+};
+```
+
+```html
+<mapboxgl gl-layers="glLayers"></mapboxgl>
+```
+
 #### glLights (`Object`)
 ```javascript
 var glLights = {
@@ -248,6 +280,25 @@ var glPopups = {
 
 ```html
 <mapboxgl gl-popups="glPopups"></mapboxgl>
+```
+
+#### glSources (`Object` or `Array<Object>`)
+```javascript
+var glSources = {
+   id: String,
+   type: 'vector' | 'raster' | 'geojson' | 'image' | 'video',
+   data: URL String | GeoJSON,
+   maxzoom: Number,
+   buffer: Number,
+   tolerance: Number,
+   cluster: boolean,
+   clusterRadius: Number,
+   clusterMaxZoom: Number
+};
+```
+
+```html
+<mapboxgl gl-sources="glSources"></mapboxgl>
 ```
 
 #### glStyle (`String`)
