@@ -1,8 +1,15 @@
 ## mapboxgl
 
-#### glBearing (`Number`)
+#### glBearing (`Object`)
+```javascript
+var glBearing = {
+   value: Number,
+   eventData: Object
+};
+```
+
 ```html
-<mapboxgl gl-bearing="20"></mapboxgl>
+<mapboxgl gl-bearing="glBearing"></mapboxgl>
 ```
 
 #### glCenter (`LngLatLike` or `Object`)
@@ -14,9 +21,16 @@
 <mapboxgl gl-style="{ autodiscover: true }"></mapboxgl>
 ```
 
-#### glClasses (`Array<String>`)
+#### glClasses (`Object`)
+```javascript
+var glClasses = {
+   classes: Array<String>,
+   options: StyleOptions
+};
+```
+
 ```html
-<mapboxgl gl-classes="['class1', 'class2', 'class3']"></mapboxgl>
+<mapboxgl gl-classes="glClasses"></mapboxgl>
 ```
 
 #### glControls (`Object`)
@@ -218,10 +232,13 @@ var glLayers = {
 #### glLights (`Object`)
 ```javascript
 var glLights = {
-   anchor: 'map' | 'viewport',
-   position: Array<Number>,
-   color: Color, // Color -> https://www.mapbox.com/mapbox-gl-style-spec/#types-color
-   intensity: Number
+   options: {
+      anchor: 'map' | 'viewport',
+      position: Array<Number>,
+      color: Color, // Color -> https://www.mapbox.com/mapbox-gl-style-spec/#types-color
+      intensity: Number
+   },
+   lightOptions: Object
 };
 ```
 
@@ -263,9 +280,16 @@ var glMarkers = {
 <mapboxgl gl-min-zoom="2"></mapboxgl>
 ```
 
-#### glPitch (`Number`)
+#### glPitch (`Object`)
+```javascript
+var glPitch = {
+   value: Number,
+   eventData: Object
+};
+```
+
 ```html
-<mapboxgl gl-pitch="47"></mapboxgl>
+<mapboxgl gl-pitch="glPitch"></mapboxgl>
 ```
 
 #### glPopups (`Object` or `Array<Object>`)
@@ -306,7 +330,14 @@ var glSources = {
 <mapboxgl gl-style="'mapbox://styles/mapbox/streets-v9'"></mapboxgl>
 ```
 
-#### glZoom (`Number`)
+#### glZoom (`Object`)
+```javascript
+var glZoom = {
+   value: Number,
+   eventData: Object
+};
+```
+
 ```html
-<mapboxgl gl-zoom="12"></mapboxgl>
+<mapboxgl gl-zoom="glZoom"></mapboxgl>
 ```
