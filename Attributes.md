@@ -78,6 +78,11 @@ Options: `en`, `es`, `fr`, `de`, `ru`, `zh`
 <mapboxgl repaint="true"></mapboxgl>
 ```
 
+#### renderWorldCopies (`Boolean`) Optional
+```html
+<mapboxgl render-world-copies="true"></mapboxgl>
+```
+
 ## mapboxglCompare
 
 #### compareSettings (`Object`) Optional
