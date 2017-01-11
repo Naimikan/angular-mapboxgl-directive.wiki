@@ -52,6 +52,10 @@ var glControls = {
       enabled: true | false,
       options: {} // Geolocate control options --> https://www.mapbox.com/mapbox-gl-js/api/#Geolocate
    },
+   geocoder: {
+      enabled: true | false,
+      options: {} // Geocoder control options --> https://github.com/mapbox/mapbox-gl-geocoder/blob/master/API.md
+   },
    directions: {
       enabled: true | false,
       options: {} // Directions control options --> https://github.com/mapbox/mapbox-gl-directions/blob/master/API.md#mapboxgldirections
