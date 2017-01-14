@@ -225,6 +225,13 @@ var glLayers = {
       getScope: function () {
          return $scope;
       }
+   },
+   animation: {
+      enabled: true | false,
+      animationData: Object,
+      animationFunction: function (map, layerId, animationData, timestamp) {
+         // ...
+      }
    }
 };
 ```
@@ -321,7 +328,14 @@ var glSources = {
    tolerance: Number,
    cluster: boolean,
    clusterRadius: Number,
-   clusterMaxZoom: Number
+   clusterMaxZoom: Number,
+   animation: {
+      enabled: true | false,
+      animationData: Object,
+      animationFunction: function (map, sourceId, animationData, timestamp) {
+         // ...
+      }
+   }
 };
 ```
 
