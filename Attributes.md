@@ -83,6 +83,11 @@ Options: `en`, `es`, `fr`, `de`, `ru`, `zh`
 <mapboxgl render-world-copies="true"></mapboxgl>
 ```
 
+#### rtlEnabled (`Boolean`) Optional
+```html
+<mapboxgl rtl-enabled="true"></mapboxgl>
+```
+
 ## mapboxglCompare
 
 #### compareSettings (`Object`) Optional
