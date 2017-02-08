@@ -328,14 +328,33 @@ var glSources = {
    tolerance: Number,
    cluster: boolean,
    clusterRadius: Number,
-   clusterMaxZoom: Number,
-   animation: {
-      enabled: true | false,
-      animationData: Object,
-      animationFunction: function (map, sourceId, animationData, timestamp) {
-         // ...
-      }
+   clusterMaxZoom: Number
+};
+```
+
+```javascript
+// Animation by Feature
+
+glSources = {
+   //...
+   data: {
+      type: 'FeatureCollection',
+      features: [
+         {
+            //...
+            animation: {
+               enabled: true || false,
+               animationData: Object, // Object with everything you want
+               animationFunction: function (map, sourceId, featureId, feature, animationData, deltaTime, end) {
+                  //...
+                  // end -> function to indicate the end of animation
+               }
+            }
+            //...
+         }
+      ]
    }
+   //...
 };
 ```
 
