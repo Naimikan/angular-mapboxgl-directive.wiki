@@ -220,10 +220,21 @@ var glLayers = {
    before: String,
    popup: {
       enabled: true | false,
-      options: PopupOptionsObject,
-      message: String,
-      getScope: function () {
-         return $scope;
+      onClick: {
+         options: {}, // Popup options --> https://www.mapbox.com/mapbox-gl-js/api/#Popup
+         message: String,
+         getScope: Function, // Default $rootScope
+         onClose: function (event, popupClosed) {
+            // ...
+         }
+      },
+      onMouseover: {
+         options: {}, // Popup options --> https://www.mapbox.com/mapbox-gl-js/api/#Popup
+         message: String,
+         getScope: Function, // Default $rootScope
+         onClose: function (event, popupClosed) {
+            // ...
+         }
       }
    },
    animation: {
@@ -265,9 +276,22 @@ var glMarkers = {
    options: {}, // Optional --> https://www.mapbox.com/mapbox-gl-js/api/#Marker
    popup: {
       enabled: true | false,
-      options: {}, // Popup options --> https://www.mapbox.com/mapbox-gl-js/api/#Popup
-      message: String,
-      getScope: Function // Default $rootScope
+      onClick: {
+         options: {}, // Popup options --> https://www.mapbox.com/mapbox-gl-js/api/#Popup
+         message: String,
+         getScope: Function, // Default $rootScope
+         onClose: function (event, popupClosed) {
+            // ...
+         }
+      },
+      onMouseover: {
+         options: {}, // Popup options --> https://www.mapbox.com/mapbox-gl-js/api/#Popup
+         message: String,
+         getScope: Function, // Default $rootScope
+         onClose: function (event, popupClosed) {
+            // ...
+         }
+      }
    }
 };
 ```
@@ -309,7 +333,10 @@ var glPopups = {
    coordinates: LngLatLike,
    html: String,
    options: {}, // Optional --> https://www.mapbox.com/mapbox-gl-js/api/#Popup
-   getScope: Function // Default $rootScope
+   getScope: Function, // Default $rootScope
+   onClose: function (event, popupClosed) {
+      // ...
+   }
 };
 ```
 
