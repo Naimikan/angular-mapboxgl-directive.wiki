@@ -221,14 +221,7 @@ var glLayers = {
    popup: {
       enabled: true | false,
       onClick: {
-         options: {}, // Popup options --> https://www.mapbox.com/mapbox-gl-js/api/#Popup
-         message: String,
-         getScope: Function, // Default $rootScope
-         onClose: function (event, popupClosed) {
-            // ...
-         }
-      },
-      onMouseover: {
+         coordinates: LngLatLike || 'center' (It takes the feature coordinates),
          options: {}, // Popup options --> https://www.mapbox.com/mapbox-gl-js/api/#Popup
          message: String,
          getScope: Function, // Default $rootScope
@@ -277,14 +270,7 @@ var glMarkers = {
    popup: {
       enabled: true | false,
       onClick: {
-         options: {}, // Popup options --> https://www.mapbox.com/mapbox-gl-js/api/#Popup
-         message: String,
-         getScope: Function, // Default $rootScope
-         onClose: function (event, popupClosed) {
-            // ...
-         }
-      },
-      onMouseover: {
+         coordinates: LngLatLike || 'center' (It takes the feature coordinates),
          options: {}, // Popup options --> https://www.mapbox.com/mapbox-gl-js/api/#Popup
          message: String,
          getScope: Function, // Default $rootScope
@@ -330,7 +316,7 @@ var glPitch = {
 #### glPopups (`Object` or `Array<Object>`)
 ```javascript
 var glPopups = {
-   coordinates: LngLatLike,
+   coordinates: LngLatLike || 'center' (It takes the feature coordinates),
    html: String,
    options: {}, // Optional --> https://www.mapbox.com/mapbox-gl-js/api/#Popup
    getScope: Function, // Default $rootScope
