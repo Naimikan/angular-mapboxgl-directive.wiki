@@ -68,12 +68,24 @@ var glControls = {
 
 // Custom Controls
 function CustomControl (options) {
-   // ...
+   this.options = this.options || {};
+   
+   angular.extend(this.options, options);
 }
 
-CustomControl.prototype = mapboxgl.util.inherit(mapboxgl.Control, {
+// Make custom control evented
+CustomControl.prototype = new mapboxgl.Evented();
+
+CustomControl.prototype.onAdd = function (map) {
    // ...
-});
+
+   // Fire an event
+   this.fire('event1', { eventData: {} });
+};
+
+CustomControl.prototype.onRemove = function () {
+   // ...
+};
 
 glControls.custom = [
    {
