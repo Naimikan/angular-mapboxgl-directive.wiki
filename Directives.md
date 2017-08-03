@@ -296,8 +296,15 @@ var glMarkers = {
 ```
 
 #### glMaxBounds (`LngLatBoundsLike`)
+```javascript
+var glMaxBounds = [
+   [-73.9876, 40.7661], // Southwest coordinates
+   [-73.9397, 40.8002] // Northeast coordinates
+];
+```
+
 ```html
-<mapboxgl gl-max-bounds="[[-73.9876, 40.7661], [-73.9397, 40.8002]]"></mapboxgl>
+<mapboxgl gl-max-bounds="glMaxBounds"></mapboxgl>
 ```
 
 #### glMaxZoom (`Number`)
