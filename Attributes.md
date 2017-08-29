@@ -28,14 +28,9 @@ Options: `en`, `es`, `fr`, `de`, `ru`, `zh`
 <mapboxgl access-token="<YOUR_MAPBOXGL_TOKEN>"></mapboxgl>
 ```
 
-#### persistentGeojson (`Boolean`) Optional
+#### persistent (`Boolean`) Optional
 ```html
-<mapboxgl persistent-geojson="true"></mapboxgl>
-```
-
-#### persistentImage (`Boolean`) Optional
-```html
-<mapboxgl persistent-image="true"></mapboxgl>
+<mapboxgl persistent="true"></mapboxgl>
 ```
 
 #### hash (`Boolean`) Optional
