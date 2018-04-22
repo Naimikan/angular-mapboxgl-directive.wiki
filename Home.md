@@ -5,4 +5,5 @@
 1. [Usage](https://github.com/Naimikan/angular-mapboxgl-directive/wiki/Usage)
 1. [Attributes](https://github.com/Naimikan/angular-mapboxgl-directive/wiki/Attributes)
 1. [Directives](https://github.com/Naimikan/angular-mapboxgl-directive/wiki/Directives) 
+1. [Providers](https://github.com/Naimikan/angular-mapboxgl-directive/wiki/Providers)
 1. [Events](https://github.com/Naimikan/angular-mapboxgl-directive/wiki/Events)
